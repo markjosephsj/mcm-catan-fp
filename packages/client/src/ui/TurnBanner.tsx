@@ -1,0 +1,45 @@
+import { useGameStore } from "../store/gameStore";
+
+export function TurnBanner() {
+  const game = useGameStore((s) => s.game);
+  if (!game) return null;
+  const player = game.players[game.currentPlayerIndex];
+
+  let instruction = "";
+  if (game.phase === "setup") {
+    instruction =
+      game.setup.awaitingRoadForVertexId === null
+        ? "Tap a gold marker to place your settlement."
+        : "Tap a teal marker to place your road.";
+  } else if (game.phase === "main") {
+    instruction = game.turn.hasRolled ? "Build, or end your turn." : "Roll the dice to begin your turn.";
+  }
+
+  return (
+    <div
+      className="mcm-panel"
+      style={{
+        position: "fixed",
+        top: 16,
+        left: 16,
+        padding: "10px 16px",
+        pointerEvents: "none",
+        maxWidth: 320,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+        <span
+          style={{
+            width: 12,
+            height: 12,
+            borderRadius: "50%",
+            background: player.color,
+            border: "2px solid var(--mcm-charcoal)",
+          }}
+        />
+        <strong>{player.name}'s turn</strong>
+      </div>
+      <div style={{ fontSize: "0.8rem", opacity: 0.8 }}>{instruction}</div>
+    </div>
+  );
+}

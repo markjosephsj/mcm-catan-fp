@@ -1,0 +1,86 @@
+/* Mid-Century Modern design tokens — keep in sync with @mcm-catan/shared MCM_PALETTE. */
+:root {
+  --mcm-cream: #f2e9d8;
+  --mcm-walnut: #6b4a35;
+  --mcm-charcoal: #2b2621;
+  --mcm-avocado: #7d8c5c;
+  --mcm-burnt-orange: #c1611d;
+  --mcm-mustard: #d9a441;
+  --mcm-teal: #3f7d7c;
+  --mcm-terracotta: #b45a3c;
+  --mcm-slate: #5a6b73;
+  --mcm-sand: #e3caa5;
+
+  --font-display: "Poppins", "Futura", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--mcm-charcoal);
+  font-family: var(--font-display);
+  color: var(--mcm-cream);
+}
+
+button {
+  font-family: var(--font-display);
+  cursor: pointer;
+}
+
+.app-canvas-wrap {
+  position: fixed;
+  inset: 0;
+}
+
+.mcm-panel {
+  background: var(--mcm-cream);
+  color: var(--mcm-charcoal);
+  border-radius: 18px;
+  border: 2px solid var(--mcm-charcoal);
+  box-shadow: 0 10px 0 rgba(43, 38, 33, 0.25);
+}
+
+.mcm-button {
+  background: var(--mcm-mustard);
+  color: var(--mcm-charcoal);
+  border: 2px solid var(--mcm-charcoal);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 0 var(--mcm-charcoal);
+  transition: transform 0.08s ease;
+}
+
+.mcm-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.mcm-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--mcm-charcoal);
+}
+
+.mcm-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mcm-button.secondary {
+  background: var(--mcm-teal);
+  color: var(--mcm-cream);
+}
+
+.mcm-button.accent {
+  background: var(--mcm-burnt-orange);
+  color: var(--mcm-cream);
+}
