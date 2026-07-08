@@ -1,10 +1,13 @@
 import { useMemo } from "react";
 import { useGameStore } from "../store/gameStore";
-import { CameraRig } from "./CameraRig";
 import { HexTileMesh } from "./HexTileMesh";
 import { InteractionLayer } from "./InteractionLayer";
 import { CityMesh, RoadMesh, SettlementMesh } from "./PieceMeshes";
 import { Table } from "./Table";
+import { Tower } from "./Tower";
+import { WalkController } from "./WalkController";
+import { WalkMarkers } from "./WalkMarkers";
+import { buildWalkGraph } from "./walkGraph";
 
 function Pieces() {
   const game = useGameStore((s) => s.game);
@@ -48,10 +51,10 @@ function Pieces() {
 
 export function Scene() {
   const game = useGameStore((s) => s.game);
-  const viewMode = useGameStore((s) => s.viewMode);
 
   const seatIndex = game ? game.players[game.currentPlayerIndex].seatIndex : 0;
-  const totalSeats = game ? game.players.length : 4;
+  const graph = useMemo(() => (game ? buildWalkGraph(game.board) : null), [game?.board]);
+  const centerHex = game?.board.hexes.find((h) => h.q === 0 && h.r === 0);
 
   return (
     <>
@@ -69,9 +72,11 @@ export function Scene() {
       {game?.board.hexes.map((hex) => (
         <HexTileMesh key={hex.id} hex={hex} />
       ))}
+      {centerHex && <Tower centerX={centerHex.x} centerY={centerHex.y} />}
       <Pieces />
       <InteractionLayer />
-      <CameraRig seatIndex={seatIndex} totalSeats={totalSeats} viewMode={viewMode} />
+      <WalkMarkers graph={graph} />
+      <WalkController graph={graph} seatIndex={seatIndex} />
     </>
   );
 }

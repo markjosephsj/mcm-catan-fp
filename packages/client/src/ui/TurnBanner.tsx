@@ -2,6 +2,8 @@ import { useGameStore } from "../store/gameStore";
 
 export function TurnBanner() {
   const game = useGameStore((s) => s.game);
+  const buildMode = useGameStore((s) => s.buildMode);
+  const viewMode = useGameStore((s) => s.viewMode);
   if (!game) return null;
   const player = game.players[game.currentPlayerIndex];
 
@@ -12,7 +14,15 @@ export function TurnBanner() {
         ? "Tap a gold marker to place your settlement."
         : "Tap a teal marker to place your road.";
   } else if (game.phase === "main") {
-    instruction = game.turn.hasRolled ? "Build, or end your turn." : "Roll the dice to begin your turn.";
+    if (!game.turn.hasRolled) {
+      instruction = "Roll the dice to begin your turn.";
+    } else if (buildMode !== "idle") {
+      instruction = "Tap a marker to build, or tap the button again to cancel.";
+    } else if (viewMode === "map") {
+      instruction = "Surveying the island from the tower.";
+    } else {
+      instruction = "Walk the stepping stones to explore, build, or visit the tower to view the map.";
+    }
   }
 
   return (

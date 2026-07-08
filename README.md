@@ -1,9 +1,10 @@
 # Case Study Isle — A Mid-Century Modern Catan
 
 A Catan-style board game set in a Mid-Century Modern design era (Eames,
-Eichler), played from a **first-person seat at the table** instead of the
-usual top-down board view. A toggle switches to a top-down "map view" for
-planning expansion.
+Eichler), played as a **tiny character walking around a giant tabletop
+diorama** of the board instead of the usual top-down view. Tap a stepping
+stone to walk along the roads and settlements; walk up to the lookout tower
+on the center hex to survey the whole island from above.
 
 ## Status: vertical-slice prototype
 
@@ -13,9 +14,11 @@ This build proves out the distinctive parts of the concept end-to-end:
   distribution, rendered with an Eames/Eichler-inspired palette and simplified
   geometric pieces (settlements = small A-frame houses, cities = flat-roofed
   post-and-beam structures, roads = wooden beams).
-- A first-person camera anchored to each player's seat around the table, with
-  limited look-around (drag), and a one-tap toggle to a top-down map camera
-  for planning.
+- A first-person character, shrunk down to walk on top of the giant board.
+  Tap-to-walk movement is constrained to the road/vertex graph (pathfound via
+  BFS) so you're always standing somewhere meaningful. Walking up to the
+  lookout tower on the center hex diegetically triggers a top-down "map view"
+  for planning expansion; a "Descend Tower" button walks you back down.
 - Local hotseat play for 2-4 players on one device, with a "pass the device"
   privacy screen between turns.
 - Core rules: setup phase (snake-order settlement + road placement with
@@ -39,8 +42,10 @@ This is a pnpm workspace with two packages:
   exact same rules engine locally (as in this build) or authoritatively on a
   server later.
 - `packages/client` — a React + `react-three-fiber` app. A zustand store
-  wraps the shared reducer; a 3D scene renders the table/board/pieces and
-  swaps between the first-person and map cameras; an HTML overlay handles the
+  (`gameStore`) wraps the shared reducer; a second store (`movementStore`)
+  tracks the walking character's position along a client-only walk graph
+  (board vertices + a tower node, see `three/walkGraph.ts`) and drives the
+  camera between the first-person and map views; an HTML overlay handles the
   hand, build menu, dice, and turn banner.
 
 ### Why this stack, and the path to real multiplayer
